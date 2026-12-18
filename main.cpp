@@ -5,10 +5,8 @@
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
+    QCoreApplication::setApplicationName("TaskManager");
     MainWindow w;
-    MainWindow w1;
-
     w.show();
-    w1.show();
     return a.exec();
 }

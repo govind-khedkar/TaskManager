@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "taskmanager.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -17,5 +18,14 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    void searchTask();
+    void addTask();
+    void makeTaskComplete();
+    void editTask();
+    void deleteTask();
+    void updateActionButtons();
+    TaskManager taskManager;
 };
 #endif // MAINWINDOW_H
+
+
