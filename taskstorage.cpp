@@ -10,16 +10,6 @@
 #include <QJsonParseError>
 #include <QDebug>
 
-QString TaskStorage::tasksFilePath() const {
-    QString dataDirectory = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-
-    if(!QDir().mkpath(dataDirectory)) {
-        qWarning() << "Could not create application data directory:" << dataDirectory;
-        return QString();
-    }
-
-    return QDir(dataDirectory).filePath("tasks.json");
-}
 
 void TaskStorage::saveTasks(const std::vector<Task>& taskList){
     QJsonArray tasksArray;
@@ -139,4 +129,13 @@ void TaskStorage:: loadTasks(std::vector<Task> &taskList){
 
 }
 
+QString TaskStorage::tasksFilePath() const {
+    QString dataDirectory = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
 
+    if(!QDir().mkpath(dataDirectory)) {
+        qWarning() << "Could not create application data directory:" << dataDirectory;
+        return QString();
+    }
+
+    return QDir(dataDirectory).filePath("tasks.json");
+}

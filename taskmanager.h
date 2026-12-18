@@ -13,10 +13,10 @@ public:
     void deleteTask(size_t taskIndex);
     void loadTasks();
     const std::vector<Task>& getTasks() const;
+
 private:
     std::vector<Task> taskList;
     TaskStorage taskStorage;
-
 };
 
 #endif // TASKMANAGER_H

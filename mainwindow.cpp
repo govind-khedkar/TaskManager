@@ -68,46 +68,6 @@ void MainWindow::addTask(){
     }
 }
 
-void MainWindow::searchTask(){
-    const std::vector<Task>& taskList = taskManager.getTasks();
-    QString searchTitle = ui->lineEditSearch->text().trimmed();
-    QString currentStatus = ui->comboBoxStatus->currentText();
-    ui->listWidgetTasks->clear();
-
-    for(size_t i = 0; i < taskList.size(); i++){
-        const Task &task = taskList[i];
-
-        if(!task.title.contains(searchTitle, Qt::CaseInsensitive))
-            continue;
-
-        if(currentStatus == "Pending" && task.completed)
-            continue;
-
-        if(currentStatus == "Completed" && !task.completed)
-            continue;
-
-        QString displayText = task.title;
-        QListWidgetItem *item = new QListWidgetItem(displayText);
-
-        if(task.completed){
-            QFont font = item->font();
-            font.setStrikeOut(true);
-            item->setFont(font);
-        }
-        item->setData(Qt::UserRole, QVariant(i));
-        ui->listWidgetTasks->addItem(item);
-
-    }
-    updateActionButtons();
-
-    if(ui->listWidgetTasks->count() == 0) {
-        ui->labelNoTasksFound->show();
-    }
-    else{
-        ui->labelNoTasksFound->hide();
-    }
-}
-
 void MainWindow::makeTaskComplete() {
     QListWidgetItem *selectedItem = ui->listWidgetTasks->currentItem();
     if(selectedItem == nullptr) {
@@ -117,6 +77,7 @@ void MainWindow::makeTaskComplete() {
     taskManager.makeTaskComplete(taskIndex);
     searchTask();
 }
+
 
 void MainWindow::editTask(){
     QListWidgetItem *selectedItem = ui->listWidgetTasks->currentItem();
@@ -160,6 +121,47 @@ void MainWindow::deleteTask(){
     searchTask();
 
 }
+
+void MainWindow::searchTask(){
+    const std::vector<Task>& taskList = taskManager.getTasks();
+    QString searchTitle = ui->lineEditSearch->text().trimmed();
+    QString currentStatus = ui->comboBoxStatus->currentText();
+    ui->listWidgetTasks->clear();
+
+    for(size_t i = 0; i < taskList.size(); i++){
+        const Task &task = taskList[i];
+
+        if(!task.title.contains(searchTitle, Qt::CaseInsensitive))
+            continue;
+
+        if(currentStatus == "Pending" && task.completed)
+            continue;
+
+        if(currentStatus == "Completed" && !task.completed)
+            continue;
+
+        QString displayText = task.title;
+        QListWidgetItem *item = new QListWidgetItem(displayText);
+
+        if(task.completed){
+            QFont font = item->font();
+            font.setStrikeOut(true);
+            item->setFont(font);
+        }
+        item->setData(Qt::UserRole, QVariant(i));
+        ui->listWidgetTasks->addItem(item);
+
+    }
+    updateActionButtons();
+
+    if(ui->listWidgetTasks->count() == 0) {
+        ui->labelNoTasksFound->show();
+    }
+    else{
+        ui->labelNoTasksFound->hide();
+    }
+}
+
 
 void MainWindow::updateActionButtons()
 {

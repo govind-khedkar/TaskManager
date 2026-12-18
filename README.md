@@ -16,6 +16,17 @@ TaskManager allows users to create, manage, search, filter and organize tasks. I
 - **Input Validation:** Prevent empty task entries.
 - **Error Handling:** Handle invalid JSON data and file operation failures.
 
+## Screenshots
+
+### Main Dashboard
+![Main Dashboard](Screenshots/01-main-dashboard.png)
+
+### Search Functionality
+![Search Functionality](Screenshots/02-search-functionality.png)
+
+### Status Filtering
+![Status Filtering](Screenshots/03-status-filtering.png)
+
 ## Technologies Used
 
 - **Language:** C++17

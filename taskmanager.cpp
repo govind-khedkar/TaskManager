@@ -1,15 +1,6 @@
 #include "taskmanager.h"
 
 
-
-const std::vector<Task>& TaskManager::getTasks() const{
-    return taskList;
-}
-
-void TaskManager::loadTasks(){
-    taskStorage.loadTasks(taskList);
-}
-
 void TaskManager::addTask(QString taskTitle){
     if(taskTitle.trimmed().isEmpty()){
        return;
@@ -54,4 +45,12 @@ void TaskManager::deleteTask(size_t taskIndex){
 
     taskList.erase(taskList.begin() + taskIndex);
     taskStorage.saveTasks(taskList);
+}
+
+const std::vector<Task>& TaskManager::getTasks() const{
+    return taskList;
+}
+
+void TaskManager::loadTasks(){
+    taskStorage.loadTasks(taskList);
 }

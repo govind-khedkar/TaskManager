@@ -18,13 +18,14 @@ public:
 
 private:
     Ui::MainWindow *ui;
-    void searchTask();
+    TaskManager taskManager;
     void addTask();
     void makeTaskComplete();
     void editTask();
     void deleteTask();
+    void searchTask();
     void updateActionButtons();
-    TaskManager taskManager;
+
 };
 #endif // MAINWINDOW_H
 
