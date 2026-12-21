@@ -2,7 +2,21 @@
 
 A desktop task management application built using C++17 and Qt 6 Widgets.
 
-TaskManager allows users to create, manage, search, filter and organize tasks. It stores task data locally in JSON format, so tasks remain available after restarting the application.
+TaskManager allows users to create, manage, search, filter and organize tasks. Task data is stored locally in JSON format, allowing tasks to remain available after restarting the application.
+
+## Download
+
+A ready-to-run Windows version is available through GitHub Releases.
+
+**[Download TaskManager v1.0.0 for Windows](https://github.com/govind-khedkar/TaskManager/releases/tag/v1.0.0)**
+
+### How to Run
+
+1. Download the Windows ZIP file from the release assets.
+2. Extract the ZIP file.
+3. Run `TaskManager.exe`.
+
+No Qt installation or development environment is required.
 
 ## Features
 
@@ -19,12 +33,15 @@ TaskManager allows users to create, manage, search, filter and organize tasks. I
 ## Screenshots
 
 ### Main Dashboard
+
 ![Main Dashboard](Screenshots/01-main-dashboard.png)
 
 ### Search Functionality
+
 ![Search Functionality](Screenshots/02-search-functionality.png)
 
 ### Status Filtering
+
 ![Status Filtering](Screenshots/03-status-filtering.png)
 
 ## Technologies Used
@@ -42,6 +59,8 @@ TaskManager allows users to create, manage, search, filter and organize tasks. I
 ```text
 TaskManager/
 │
+├── Screenshots/
+│
 ├── main.cpp
 ├── mainwindow.h
 ├── mainwindow.cpp
@@ -56,6 +75,7 @@ TaskManager/
 ├── taskstorage.cpp
 │
 ├── CMakeLists.txt
+├── .gitignore
 └── README.md
 ```
 
@@ -87,13 +107,13 @@ Local JSON File
 
 ## Prerequisites
 
-To build and run this project, you need:
+To build the application from source, you need:
 
 - Windows 10 or later.
 - Qt 6 with the Widgets module.
-- Qt Creator.
 - CMake.
 - MinGW 64-bit compiler.
+- Qt Creator (optional).
 
 The project was developed and tested using Qt 6.10.3 and MinGW 13.1.0 (64-bit).
 
@@ -101,7 +121,7 @@ The project was developed and tested using Qt 6.10.3 and MinGW 13.1.0 (64-bit).
 
 ### Using Qt Creator
 
-1. Clone or download the project.
+1. Clone or download the repository.
 2. Open Qt Creator.
 3. Select **File → Open File or Project**.
 4. Navigate to the project directory and select `CMakeLists.txt`.
@@ -113,6 +133,13 @@ The project was developed and tested using Qt 6.10.3 and MinGW 13.1.0 (64-bit).
 ### Using CMake
 
 Open a terminal configured with the Qt and MinGW toolchain.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/govind-khedkar/TaskManager.git
+cd TaskManager
+```
 
 Configure the project:
 
@@ -136,6 +163,13 @@ The application uses Qt's `QStandardPaths::AppDataLocation` to determine the app
 
 Tasks are automatically saved when modifications are made and loaded when the application starts.
 
-## License
+## Project Purpose
 
-This project is developed for learning and portfolio purposes.
+This project was developed for learning and portfolio purposes, with a focus on:
+
+- Practical C++ application development.
+- Object-oriented programming.
+- Qt Widgets and event-driven programming.
+- Separation of responsibilities.
+- Data persistence and error handling.
+- Application building and deployment.
